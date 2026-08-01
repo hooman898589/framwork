@@ -8,7 +8,7 @@ require_once 'vendor/autoload.php';
 use Conn\database;
 
 
-trait crud {
+class Model{
     protected $table;
 
 
@@ -92,14 +92,27 @@ trait crud {
         $this->sql3=$sql3;
     }
 
-    public  function select() {
+    public  function select($fields) {
 
         $sql1=!empty($this->sql1) ? $this->sql1 : "";
         $sql2=!empty($this->sql2) ? $this->sql2 : "";
         $sql3=!empty($this->sql3) ? $this->sql3 : "";
+        if (!empty($fields)) {
+            $i=0;
+            foreach ($fields as $field) {
+                if ($i!=0) {
+                    $select .= ", $field ";
+                }else{
+                    $select .= "$field";
+                }
+            $i++;
 
+            }
+        }else{
+            $select="*";
+        }
         $query=$sql3.$sql1.$sql2;
-        $query="SELECT * FROM ".$this->table."".$query;
+        $query="SELECT $select FROM ".$this->table."".$query;
 
         $stm=$this->conn->prepare($query);
         $stm->execute();

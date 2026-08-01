@@ -8,7 +8,8 @@ use Model\User;
 class  Userhandeler {
     function getAllUsers() {
         $user=new  User();
-        $users=$user->all();
+        $users=$user->where("id","=",'1');
+        $users=$user->select(['phone','firstname','lastname']);
         return ["data"=>$users];
     }
 }

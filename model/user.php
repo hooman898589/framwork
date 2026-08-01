@@ -1,9 +1,8 @@
 <?php
 namespace Model;
 include 'model.php';
-use Model\crud;
-class User{
-    use crud;
+use Model\model;
+class User extends Model{
 
 
 
