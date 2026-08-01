@@ -1,0 +1,12 @@
+{
+
+    "autoload": {
+        "psr-4": {
+            "Conn\\": "Conn/",
+            "Model\\":"model/"
+        }
+    },
+    "require": {
+        "nikic/fast-route": "^1.3"
+    }
+}
