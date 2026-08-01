@@ -28,11 +28,7 @@ This framework provides a small MVC-like structure with:
 
 # Installation
 
-Clone the project:
 
-```bash
-git clone https://github.com/yourname/framework.git
-```
 Enter project directory:
 
 ```
