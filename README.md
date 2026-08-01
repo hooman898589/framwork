@@ -302,7 +302,7 @@ $user
     "=",
     "09120000000"
 )
-->select();
+$user->select();
 ```
 
 ## Limit Query
@@ -310,7 +310,7 @@ $user
 ```php
 $user
 ->limit(10,0)
-->select();
+$user->select();
 ```
 
 ## Join Query
@@ -323,7 +323,7 @@ $user
     "=",
     "orders.user_id"
 )
-->select();
+$user->select();
 ```
 
 # Database Connection
