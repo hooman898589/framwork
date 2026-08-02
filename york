@@ -1,0 +1,16 @@
+#!/usr/bin/env php
+<?php
+
+
+
+require_once __DIR__ . '/vendor/autoload.php';
+
+use Symfony\Component\Console\Application;
+$app=new Application(
+    'york farmwork',
+    '1.0'
+);
+
+require_once "cmd.php";
+
+$app->run();

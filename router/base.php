@@ -1,4 +1,5 @@
 <?php
+$routeInfo=$dispatcher->build_dispatcher();
 header('Content-type: application/json');
 
 switch ($routeInfo[0]) {
