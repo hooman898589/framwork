@@ -1,6 +1,6 @@
 <?php
 namespace Model;
-include 'model.php';
+include 'Model.php';
 use Model\model;
 class User extends Model{
 

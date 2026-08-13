@@ -7,10 +7,10 @@ class database{
     private static ?database $instance=null;
     private static  $backup=null;
     private function __construct(){
-        $servername = "localhost";
+        $servername = "127.0.0.1";
         $username = "root";
         $password = "";
-        $dbname = "framwork";
+        $dbname = "framework";
         try {
             $conn = new \PDO(
                 "mysql:host=$servername;dbname=$dbname",

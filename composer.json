@@ -6,12 +6,15 @@
             "Model\\":"model/",
             "kernel\\validate\\": "kernel/validate",
             "kernel\\cmd\\": "kernel/cmd/",
+            "kernel\\provider\\":"kernel/provider",
             "Cmd\\":"cmd/"
+            
         }
     },
     "require": {
         "nikic/fast-route": "^1.3",
         "beberlei/assert": "^3.3",
-        "symfony/console": "^7.4"
+        "symfony/console": "^7.4",
+        "openswoole/core": "26.2.0"
     }
 }

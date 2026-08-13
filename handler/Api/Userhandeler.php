@@ -2,14 +2,14 @@
 
 namespace handler\Api;
 
-
+use kernel\provider\context;
 use kernel\validate\validate;
 use Model\User;
 
 
 class  Userhandeler {
     function getAllUsers() {
-        $input=file_get_contents("php://input");
+        $input=context::get_request()->rawContent();
         $input=json_decode($input);
         $validate=validate::validate([
             "id"=>"required|int|greater:0",

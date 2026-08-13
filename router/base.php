@@ -1,31 +1,55 @@
 <?php
-$routeInfo=$dispatcher->build_dispatcher();
-header('Content-type: application/json');
 
-switch ($routeInfo[0]) {
+
+class router{
+    private static ?router $router=null;
+    private static $dispatch=null;
+private function __construct()
+{
+
+}
+
+static function get_instance($dispatcher){
+    if (self::$router===null){
+        self::$router=new router();
+     
+    }
+    self::$dispatch=$dispatcher->build_dispatcher();
+    return self::$router;
+}
+
+
+public function router_case()  {
+    
+
+switch (self::$dispatch[0]) {
     case FastRoute\Dispatcher::NOT_FOUND:
 
-        http_response_code(404);
-        echo json_encode(["error" => "404 Not Found"]);
+
+        return json_encode(["error" => "404 Not Found"]);
         break;
     case FastRoute\Dispatcher::METHOD_NOT_ALLOWED:
-        $allowedMethods = $routeInfo[1];
+        $allowedMethods = self::$dispatch[1];
 
-        http_response_code(405);
-        echo json_encode(["error" => "405 Method Not Allowed"]);
+
+        return json_encode(["error" => "405 Method Not Allowed"]);
         break;
     case FastRoute\Dispatcher::FOUND:
 
-        $handler = $routeInfo[1];
-        $vars = $routeInfo[2];
+        $handler = self::$dispatch[1];
+        $vars = self::$dispatch[2];
 
         $str=strpos($handler,"@");
         $className=substr($handler,0,$str);
         $method=substr($handler,$str+1);
+        $filename=str_replace("\\", '/',$className);
 
-        require_once "$className.php";
+        require_once __DIR__."/../$filename.php";
 //        var_dump($className, $method);
-        echo json_encode(call_user_func_array([new $className,$method ], $vars));
+        return json_encode(call_user_func_array([new $className,$method ], $vars));
 
         break;
 }
+}
+}
+

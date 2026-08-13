@@ -1,10 +1,8 @@
 <?php
-require_once "engin.php";
+require_once __DIR__."/engin.php";
+
 
 $dispatcher=route::getInstance();
 
-$dispatcher->put('/users',"handler\Api\Userhandeler@getAllUsers");
+$dispatcher->post('/users',"handler\Api\Userhandeler@getAllUsers");
 $dispatcher->get('/hooman',"handler\hooman@run");
-
-
-require_once "base.php";
