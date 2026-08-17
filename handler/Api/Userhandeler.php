@@ -16,11 +16,12 @@ class  Userhandeler {
             "name"=>"required|string",
         ]);
         if ($validate->failed()){
-            return $validate->errors();
+            return [$validate->errors(),"status"=>false];
+            http_response_code(400);
         }
         $user=new  User();
         $users=$user->where("id","=",$input->id);
         $users=$user->select(['phone','firstname','lastname']);
-        return ["data"=>$users];
+        return ["data"=>$users,"status"=>true];
     }
 }

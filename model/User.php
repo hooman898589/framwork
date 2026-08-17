@@ -2,7 +2,7 @@
 namespace Model;
 include 'model.php';
 use Model\model;
-class User extends Model{
+class User extends model{
 
 
 

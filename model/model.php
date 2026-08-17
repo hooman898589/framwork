@@ -8,7 +8,7 @@ require_once 'vendor/autoload.php';
 use Conn\database;
 
 
-class Model{
+class model{
     protected $table;
 
 
