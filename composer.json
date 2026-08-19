@@ -3,18 +3,21 @@
     "autoload": {
         "psr-4": {
             "Conn\\": "Conn/",
-            "Model\\":"model/",
+            "Model\\": "Model/",
             "kernel\\validate\\": "kernel/validate",
             "kernel\\cmd\\": "kernel/cmd/",
-            "kernel\\provider\\":"kernel/provider",
-            "Cmd\\":"cmd/"
-            
+            "Cmd\\":"cmd/",
+            "bootstrap\\":"bootstrap/",
+            "kernel\\provider\\":"kernel/provider/"
         }
     },
     "require": {
         "nikic/fast-route": "^1.3",
         "beberlei/assert": "^3.3",
         "symfony/console": "^7.4",
-        "openswoole/core": "26.2.0"
+        "guzzlehttp/guzzle": "^8.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^12.5"
     }
 }

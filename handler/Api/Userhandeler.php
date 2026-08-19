@@ -2,10 +2,9 @@
 
 namespace handler\Api;
 
-use kernel\provider\context;
+use bootstrap\application\context\context;
 use kernel\validate\validate;
 use Model\User;
-
 
 class  Userhandeler {
     function getAllUsers() {
@@ -16,11 +15,11 @@ class  Userhandeler {
             "name"=>"required|string",
         ]);
         if ($validate->failed()){
-            return $validate->errors();
+            return [$validate->errors(),'status'=>false];
         }
         $user=new  User();
         $users=$user->where("id","=",$input->id);
         $users=$user->select(['phone','firstname','lastname']);
-        return ["data"=>$users];
+        return ["data"=>$users, 'status'=>true];
     }
 }

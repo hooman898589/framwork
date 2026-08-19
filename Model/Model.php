@@ -93,7 +93,7 @@ class Model{
     }
 
     public  function select($fields) {
-
+        $select='';
         $sql1=!empty($this->sql1) ? $this->sql1 : "";
         $sql2=!empty($this->sql2) ? $this->sql2 : "";
         $sql3=!empty($this->sql3) ? $this->sql3 : "";

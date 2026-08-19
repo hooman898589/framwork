@@ -1,6 +1,6 @@
 <?php
 
-use kernel\provider\context;
+use bootstrap\application\context\context as ApplicationContext;
 
 
 
@@ -41,7 +41,7 @@ class route
             });
         }
 
-        $request=context::get_request();
+        $request=ApplicationContext::get_request();
         // var_dump($request);
 // Fetch method and URI from somewhere
         $httpMethod = $request->server['request_method'];
